@@ -1,4 +1,3 @@
-import "./courses-stats.css";
 
 function Stats({courses}){
 

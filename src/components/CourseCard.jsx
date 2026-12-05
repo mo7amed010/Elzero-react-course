@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import "./course-card.css";
 
 function CourseCard({ title, lessons, price = 0, challenges, isSpecial = false, description ,children }) {
 
