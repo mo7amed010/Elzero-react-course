@@ -1,13 +1,13 @@
 import './App.css'
-
-import Footer from './components/layout/Footer';
-import Header from './components/layout/Header';
+import MasterLayout from './components/layout/MasterLayout';
+import SimpleLayout from './components/layout/SimpleLayout';
 
 import { Route, Routes } from 'react-router';
 import Courses from './pages/Courses';
 import About from './pages/About';
 import Register from './pages/Register';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 
 function App() {
 
@@ -15,18 +15,20 @@ function App() {
 
   return (
   <>
-    <Header/>
 
-      <main>
         <Routes>
-          <Route path='/' element={<Home/>}/>
-          <Route path='/courses' element={<Courses/>}/>
-          <Route path='/about' element={<About/>}/>
-          <Route path='/register' element={<Register/>}/>
-        </Routes>
-      </main>
+          <Route element={<MasterLayout/>}>
+            <Route path='/' element={<Home/>}/>
+            <Route path='/courses' element={<Courses/>}/>
+            <Route path='/about' element={<About/>}/>
+          </Route>
 
-    <Footer/>
+          <Route element={<SimpleLayout/>}>
+            <Route path='/register' element={<Register/>}/>
+            <Route path='*' element={<NotFound/>}/>
+          </Route>
+        </Routes>
+
   </>
   )
 }
