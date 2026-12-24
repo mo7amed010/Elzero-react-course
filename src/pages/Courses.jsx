@@ -1,6 +1,6 @@
 import "./courses.css"
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CourseCard from '../components/CourseCard';
 import Stats from '../components/CourseStats';
 import courses from '../data/courses';
@@ -31,6 +31,9 @@ function Courses() {
     return true
   })
 
+  useEffect(() => {
+    document.title = search === "" ? "Courses" : `Search For ${search}`
+  }, [search])
 
   return (
   <>
