@@ -12,6 +12,7 @@ import CourseDetails from './pages/CourseDetails';
 import Users from './pages/Users';
 import Login from './pages/Login';
 import { useState } from 'react';
+import { AuthContext } from './context/AuthContext';
 
 function App() {
 
@@ -22,9 +23,9 @@ function App() {
 
   return (
   <>
-
+    <AuthContext.Provider value={{ loggedInUser, setLoggedInUser }}>
         <Routes>
-          <Route element={<MasterLayout loggedInUser={loggedInUser}/>}>
+          <Route element={<MasterLayout/>}>
             <Route path='/' element={<Home/>}/>
             <Route path='/courses' element={<Courses/>}/>
             <Route path='/courses/:id' element={<CourseDetails/>}/>
@@ -33,11 +34,12 @@ function App() {
             <Route path='/login' element={<Login loggedInUser={loggedInUser} setLoggedInUser={setLoggedInUser}/>}/>
           </Route>
 
-          <Route element={<SimpleLayout loggedInUser={loggedInUser}/>}>
+          <Route element={<SimpleLayout/>}>
             <Route path='/register' element={<Register/>}/>
             <Route path='*' element={<NotFound/>}/>
           </Route>
         </Routes>
+    </AuthContext.Provider>
 
   </>
   )
