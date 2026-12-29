@@ -11,25 +11,29 @@ import NotFound from './pages/NotFound';
 import CourseDetails from './pages/CourseDetails';
 import Users from './pages/Users';
 import Login from './pages/Login';
+import { useState } from 'react';
 
 function App() {
 
-
+    const [loggedInUser, setLoggedInUser] = useState(() => {
+    const storedUser = localStorage.getItem("loggedInUser");
+      return storedUser ? JSON.parse(storedUser) : null;
+    });
 
   return (
   <>
 
         <Routes>
-          <Route element={<MasterLayout/>}>
+          <Route element={<MasterLayout loggedInUser={loggedInUser}/>}>
             <Route path='/' element={<Home/>}/>
             <Route path='/courses' element={<Courses/>}/>
             <Route path='/courses/:id' element={<CourseDetails/>}/>
-            <Route path='/about' element={<About/>}/>
+            <Route path='/about' element={<About loggedInUser={loggedInUser}/>}/>
             <Route path='/users' element={<Users/>}/>
-            <Route path='/login' element={<Login/>}/>
+            <Route path='/login' element={<Login loggedInUser={loggedInUser} setLoggedInUser={setLoggedInUser}/>}/>
           </Route>
 
-          <Route element={<SimpleLayout/>}>
+          <Route element={<SimpleLayout loggedInUser={loggedInUser}/>}>
             <Route path='/register' element={<Register/>}/>
             <Route path='*' element={<NotFound/>}/>
           </Route>

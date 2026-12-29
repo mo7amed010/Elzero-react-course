@@ -2,10 +2,10 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { Outlet } from "react-router";
 
-function MasterLayout() {
+function MasterLayout({ loggedInUser }) {
     return (
         <>
-            <Header/>
+            <Header loggedInUser={loggedInUser}/>
             <main>
                 <Outlet/>
             </main>

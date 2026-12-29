@@ -1,10 +1,10 @@
 import { Outlet } from "react-router";
 import Header from "./Header";
 
-function SimpleLayout() {
+function SimpleLayout({ loggedInUser }) {
     return (
         <>
-            <Header/>
+            <Header loggedInUser={loggedInUser}/>
             <main>
                 <Outlet/>
             </main>

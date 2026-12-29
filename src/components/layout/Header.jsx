@@ -1,13 +1,13 @@
 import Navbar from "./Navbar";
 import './header.css'
 
-function Header(){
+function Header({ loggedInUser }) {
     return (
         <header className="site-header">
             <div>
                 <a className="site-logo" href="/">Logo</a>
             </div>
-            <Navbar/>
+            <Navbar loggedInUser={loggedInUser}/>
         </header>
     )
 }
