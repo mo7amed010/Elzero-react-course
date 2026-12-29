@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import "./login.css";
+import { AuthContext } from "../context/AuthContext";
 
-function Login({ loggedInUser, setLoggedInUser }) {
+function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading ] = useState(false);
+  const { loggedInUser, setLoggedInUser } = useContext(AuthContext);
 
   function handleSubmit(event) {
     event.preventDefault();

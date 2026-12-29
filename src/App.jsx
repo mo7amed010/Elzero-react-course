@@ -23,15 +23,14 @@ function App() {
 
   return (
   <>
-    <AuthContext.Provider value={{ loggedInUser, setLoggedInUser }}>
         <Routes>
           <Route element={<MasterLayout/>}>
             <Route path='/' element={<Home/>}/>
             <Route path='/courses' element={<Courses/>}/>
             <Route path='/courses/:id' element={<CourseDetails/>}/>
-            <Route path='/about' element={<About loggedInUser={loggedInUser}/>}/>
+            <Route path='/about' element={<About />}/>
             <Route path='/users' element={<Users/>}/>
-            <Route path='/login' element={<Login loggedInUser={loggedInUser} setLoggedInUser={setLoggedInUser}/>}/>
+            <Route path='/login' element={<Login />}/>
           </Route>
 
           <Route element={<SimpleLayout/>}>
@@ -39,8 +38,6 @@ function App() {
             <Route path='*' element={<NotFound/>}/>
           </Route>
         </Routes>
-    </AuthContext.Provider>
-
   </>
   )
 }
